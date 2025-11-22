@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心动测试 | 年上年下恋爱倾向分析</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #ff6b9d;
+            --primary-light: #ff9ec0;
+            --primary-dark: #e84393;
+            --secondary: #a29bfe;
+            --secondary-light: #d4d1ff;
+            --accent: #fd79a8;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --bg: #f9f7fe;
+            --card: #ffffff;
+            --shadow: rgba(108, 92, 231, 0.15);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9f7fe 0%, #f0e6ff 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: var(--text);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 155, 200, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 10%, rgba(162, 155, 254, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 50% 80%, rgba(253, 121, 168, 0.1) 0%, transparent 20%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card);
+            border-radius: 24px;
+            box-shadow: 0 15px 40px var(--shadow);
+            overflow: hidden;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .section {
+            padding: 40px;
+            display: none;
+        }
+        
+        .active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5ee;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        input:focus, select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.2);
+            background: white;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 18px;
+            background: #f8f9fa;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+        
+        .question:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+        
+        .question-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #e1e5ee;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-light);
+            background: rgba(255, 158, 192, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(255, 107, 157, 0.1);
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        
+        .option-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: 600;
+            color: var(--text-light);
+            flex-shrink: 0;
+        }
+        
+        .selected .option-number {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .progress-container {
+            margin: 25px 0;
+            background: #e1e5ee;
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%,
+                transparent
+            );
+            z-index: 1;
+            background-size: 20px 20px;
+            animation: move 1s linear infinite;
+        }
+        
+        @keyframes move {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 0; }
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .result-container {
+            text-align: center;
+        }
+        
+        .result-title {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .index-display {
+            margin: 30px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(162, 155, 254, 0.1) 100%);
+            border-radius: 18px;
+            border: 2px solid rgba(255, 107, 157, 0.2);
+        }
+        
+        .index-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .index-value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 15px 0;
+            color: var(--primary);
+        }
+        
+        .index-bar {
+            height: 20px;
+            background: #e1e5ee;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .index-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: all 1s ease;
+            position: relative;
+        }
+        
+        .index-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        
+        .chart-container {
+            margin: 40px auto;
+            max-width: 100%;
+            height: 300px;
+        }
+        
+        .charts-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .chart-box {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .suggestions {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.05) 0%, rgba(162, 155, 254, 0.05) 100%);
+            padding: 30px;
+            border-radius: 18px;
+            margin-top: 30px;
+            text-align: left;
+            border: 1px solid rgba(255, 107, 157, 0.1);
+        }
+        
+        .suggestions h3 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .suggestions h3 i {
+            margin-right: 10px;
+        }
+        
+        .suggestions ul {
+            padding-left: 20px;
+        }
+        
+        .suggestions li {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            position: relative;
+            padding-left: 10px;
+        }
+        
+        .suggestions li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-light);
+            font-size: 15px;
+            margin-top: 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        .lab-brand {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            background: rgba(255, 107, 157, 0.1);
+            border-radius: 50px;
+            display: inline-block;
+        }
+        
+        .heart {
+            color: var(--primary);
+            margin: 0 5px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart-shape {
+            position: absolute;
+            opacity: 0;
+            color: rgba(255, 107, 157, 0.3);
+            animation: float 15s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 18px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .charts-row {
+                flex-direction: column;
+            }
+            
+            .chart-box {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floating-hearts"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h1>年上年下恋爱倾向测试</h1>
+            <p class="subtitle">通过15道精选题目，分析您的年上/年下恋爱倾向指数</p>
+        </header>
+        
+        <!-- 基本信息部分 -->
+        <section id="basic-info" class="section active">
+            <h2>基本信息</h2>
+            <p>请填写以下信息，帮助我们更准确地分析您的恋爱倾向</p>
+            
+            <div class="form-group">
+                <label for="gender"><i class="fas fa-venus-mars"></i> 您的性别</label>
+                <select id="gender">
+                    <option value="">请选择</option>
+                    <option value="male">男性</option>
+                    <option value="female">女性</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="age"><i class="fas fa-birthday-cake"></i> 您的年龄</label>
+                <input type="number" id="age" min="18" max="80" placeholder="请输入您的年龄">
+            </div>
+            
+            <div class="form-group">
+                <label for="zodiac"><i class="fas fa-star"></i> 您的星座</label>
+                <select id="zodiac">
+                    <option value="">请选择</option>
+                    <option value="aries">白羊座 (3.21-4.19)</option>
+                    <option value="taurus">金牛座 (4.20-5.20)</option>
+                    <option value="gemini">双子座 (5.21-6.21)</option>
+                    <option value="cancer">巨蟹座 (6.22-7.22)</option>
+                    <option value="leo">狮子座 (7.23-8.22)</option>
+                    <option value="virgo">处女座 (8.23-9.22)</option>
+                    <option value="libra">天秤座 (9.23-10.23)</option>
+                    <option value="scorpio">天蝎座 (10.24-11.22)</option>
+                    <option value="sagittarius">射手座 (11.23-12.21)</option>
+                    <option value="capricorn">摩羯座 (12.22-1.19)</option>
+                    <option value="aquarius">水瓶座 (1.20-2.18)</option>
+                    <option value="pisces">双鱼座 (2.19-3.20)</option>
+                </select>
+            </div>
+            
+            <button class="btn" id="start-test">
+                <i class="fas fa-play-circle"></i> 开始测试
+            </button>
+        </section>
+        
+        <!-- 测试问题部分 -->
+        <section id="test-questions" class="section">
+            <div class="progress-text">
+                <span>探索您的恋爱倾向</span>
+                <span>问题 <span id="current-question">1</span>/15</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div id="questions-container">
+                <!-- 问题将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn" id="prev-btn" style="display: none;">
+                    <i class="fas fa-arrow-left"></i> 上一题
+                </button>
+                <button class="btn" id="next-btn">
+                    下一题 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+        
+        <!-- 结果部分 -->
+        <section id="results" class="section">
+            <div class="result-container">
+                <h2 class="result-title">您的测试结果</h2>
+                <div id="result-content">
+                    <!-- 结果将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <button class="btn" id="restart-test">
+                <i class="fas fa-redo"></i> 重新测试
+            </button>
+        </section>
+    </div>
+    
+    <footer>
+        <p>本测试基于心理学和恋爱关系研究设计，结果仅供娱乐参考 <i class="fas fa-heart heart"></i> 祝您找到理想的伴侣</p>
+        <span class="lab-brand">@福颂心灵实验室</span>
+    </footer>
+
+    <script>
+        // 精简到15道核心问题
+        const questions = [
+            {
+                question: "您理想中的伴侣年龄应该是？",
+                options: [
+                    "明显比我年长（10岁以上）",
+                    "比我稍年长（5-10岁）",
+                    "年龄相仿（±3岁以内）", 
+                    "比我稍年轻（5-10岁）",
+                    "明显比我年轻（10岁以上）"
+                ],
+                // 计分：0=极度年上，25=中度年上，50=平衡，75=中度年下，100=极度年下
+                scores: [0, 25, 50, 75, 100],
+                weight: 3
+            },
+            {
+                question: "在恋爱关系中，您更倾向于扮演什么角色？",
+                options: [
+                    "完全被照顾和呵护的一方",
+                    "被照顾但也照顾对方",
+                    "平等的伙伴关系",
+                    "照顾对方但也需要被照顾", 
+                    "完全照顾和保护对方"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 2
+            },
+            {
+                question: "当遇到困难时，您通常？",
+                options: [
+                    "寻求年长者的指导和帮助",
+                    "听取有经验的人的建议",
+                    "和伴侣共同商量解决",
+                    "自己思考后与伴侣讨论",
+                    "自己主导解决问题"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1.5
+            },
+            {
+                question: "您希望伴侣在生活经验上？",
+                options: [
+                    "非常丰富，能当我的导师",
+                    "比较丰富，能给我指引",
+                    "和我差不多就可以",
+                    "不需要太丰富，我们可以共同成长",
+                    "经验少一些，由我来引导"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 2
+            },
+            {
+                question: "在重要决策时，您希望？",
+                options: [
+                    "完全听从伴侣的决定",
+                    "伴侣主导，我提供意见",
+                    "我们共同讨论决定",
+                    "我主导，伴侣提供意见", 
+                    "完全由我决定"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1.5
+            },
+            {
+                question: "您更欣赏伴侣的哪种特质？",
+                options: [
+                    "成熟稳重，像长辈一样可靠",
+                    "理性睿智，能给我建议",
+                    "温柔体贴，善解人意",
+                    "活力热情，充满朝气",
+                    "单纯直接，没有心机"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1
+            },
+            {
+                question: "对于家务分工，您倾向于？",
+                options: [
+                    "伴侣承担大部分家务",
+                    "伴侣多承担一些",
+                    "平均分配家务",
+                    "我多承担一些",
+                    "我承担所有家务"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1
+            },
+            {
+                question: "在社交场合中，您希望伴侣？",
+                options: [
+                    "完全主导社交，我跟随",
+                    "伴侣引导，我配合",
+                    "我们互相配合",
+                    "我引导，伴侣配合",
+                    "完全由我掌控社交"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1
+            },
+            {
+                question: "您希望伴侣在情绪管理上？",
+                options: [
+                    "非常稳定，能包容我的情绪",
+                    "比较稳定，能理解我",
+                    "我们互相安抚情绪",
+                    "我可以安抚伴侣的情绪",
+                    "伴侣情绪化，由我来稳定"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1
+            },
+            {
+                question: "对于未来规划，您的态度是？",
+                options: [
+                    "希望伴侣有完整规划",
+                    "伴侣主导规划",
+                    "我们一起规划未来",
+                    "我主导规划",
+                    "按我的计划执行"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1.5
+            },
+            {
+                question: "您更喜欢哪种类型的约会？",
+                options: [
+                    "高雅的艺术展览或音乐会",
+                    "有品位的餐厅或咖啡馆",
+                    "户外运动或郊游",
+                    "游乐场或刺激活动",
+                    "宅在家里享受二人世界"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1
+            },
+            {
+                question: "在亲密关系中，您更看重？",
+                options: [
+                    "绝对的安全感和依赖",
+                    "被理解和包容",
+                    "平等的爱和尊重", 
+                    "激情和新鲜感",
+                    "掌控感和成就感"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1.5
+            },
+            {
+                question: "您希望伴侣在财务上？",
+                options: [
+                    "完全独立并能支持我",
+                    "比较稳定，能承担主要开销",
+                    "我们各自独立，共同分担",
+                    "我可以多承担一些",
+                    "我愿意完全承担经济责任"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1.5
+            },
+            {
+                question: "您如何看待年龄差距？",
+                options: [
+                    "年龄差越大越好，更有安全感",
+                    "适当的年龄差很理想",
+                    "年龄不是问题，关键看人",
+                    "更喜欢年龄相近的伴侣",
+                    "就喜欢年轻的，有活力"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 2
+            },
+            {
+                question: "在知识学习方面，您希望？",
+                options: [
+                    "伴侣能教导我很多知识",
+                    "伴侣比我懂得多一些",
+                    "我们互相学习，各有所长",
+                    "我可以教导伴侣很多知识",
+                    "完全由我来指导伴侣"
+                ],
+                scores: [0, 25, 50, 75, 100],
+                weight: 1
+            }
+        ];
+
+        // 初始化变量
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let userInfo = {};
+
+        // DOM元素
+        const basicInfoSection = document.getElementById('basic-info');
+        const testQuestionsSection = document.getElementById('test-questions');
+        const resultsSection = document.getElementById('results');
+        const questionsContainer = document.getElementById('questions-container');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQuestionElement = document.getElementById('current-question');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const startTestBtn = document.getElementById('start-test');
+        const restartTestBtn = document.getElementById('restart-test');
+        const resultContent = document.getElementById('result-content');
+        const floatingHearts = document.getElementById('floating-hearts');
+
+        // 创建浮动爱心
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('floating-hearts');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-shape';
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // 开始测试
+        startTestBtn.addEventListener('click', () => {
+            const gender = document.getElementById('gender').value;
+            const age = document.getElementById('age').value;
+            const zodiac = document.getElementById('zodiac').value;
+            
+            if (!gender || !age || !zodiac) {
+                alert('请填写所有基本信息');
+                return;
+            }
+            
+            userInfo = { gender, age, zodiac };
+            basicInfoSection.classList.remove('active');
+            testQuestionsSection.classList.add('active');
+            showQuestion(currentQuestion);
+        });
+
+        // 显示问题
+        function showQuestion(index) {
+            questionsContainer.innerHTML = '';
+            currentQuestionElement.textContent = index + 1;
+            progressBar.style.width = `${((index + 1) / questions.length) * 100}%`;
+            
+            const questionElement = document.createElement('div');
+            questionElement.className = 'question';
+            
+            const questionTitle = document.createElement('div');
+            questionTitle.className = 'question-title';
+            questionTitle.textContent = questions[index].question;
+            questionElement.appendChild(questionTitle);
+            
+            const optionsContainer = document.createElement('div');
+            optionsContainer.className = 'options';
+            
+            questions[index].options.forEach((option, optionIndex) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[index] === optionIndex) {
+                    optionElement.classList.add('selected');
+                }
+                
+                const optionNumber = document.createElement('div');
+                optionNumber.className = 'option-number';
+                optionNumber.textContent = optionIndex + 1;
+                optionElement.appendChild(optionNumber);
+                
+                const optionText = document.createElement('div');
+                optionText.textContent = option;
+                optionElement.appendChild(optionText);
+                
+                optionElement.addEventListener('click', () => {
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    optionElement.classList.add('selected');
+                    userAnswers[index] = optionIndex;
+                    
+                    // 自动跳转到下一题
+                    setTimeout(() => {
+                        if (index < questions.length - 1) {
+                            nextQuestion();
+                        } else {
+                            // 如果是最后一题，显示结果
+                            showResults();
+                        }
+                    }, 400);
+                });
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            questionElement.appendChild(optionsContainer);
+            questionsContainer.appendChild(questionElement);
+            
+            // 更新导航按钮状态
+            prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+            nextBtn.textContent = index === questions.length - 1 ? '查看结果' : '下一题';
+        }
+
+        // 下一题
+        nextBtn.addEventListener('click', () => {
+            if (userAnswers[currentQuestion] === undefined) {
+                alert('请选择一个答案');
+                return;
+            }
+            
+            if (currentQuestion === questions.length - 1) {
+                showResults();
+                return;
+            }
+            
+            nextQuestion();
+        });
+
+        function nextQuestion() {
+            currentQuestion++;
+            showQuestion(currentQuestion);
+        }
+
+        // 上一题
+        prevBtn.addEventListener('click', () => {
+            currentQuestion--;
+            showQuestion(currentQuestion);
+        });
+
+        // 重新测试
+        restartTestBtn.addEventListener('click', () => {
+            currentQuestion = 0;
+            userAnswers = [];
+            userInfo = {};
+            
+            // 重置表单
+            document.getElementById('gender').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('zodiac').value = '';
+            
+            resultsSection.classList.remove('active');
+            basicInfoSection.classList.add('active');
+        });
+
+        // 显示结果
+        function showResults() {
+            testQuestionsSection.classList.remove('active');
+            resultsSection.classList.add('active');
+            
+            // 计算年下倾向指数
+            let totalScore = 0;
+            let totalWeight = 0;
+            
+            userAnswers.forEach((answerIndex, questionIndex) => {
+                const question = questions[questionIndex];
+                const score = question.scores[answerIndex];
+                const weight = question.weight || 1;
+                
+                totalScore += score * weight;
+                totalWeight += weight;
+            });
+            
+            // 计算年下倾向指数（0-100）
+            const youngerTendency = Math.round(totalScore / totalWeight);
+            // 计算年上倾向指数（100 - 年下倾向指数）
+            const olderTendency = 100 - youngerTendency;
+            
+            // 根据用户信息生成个性化建议
+            const genderText = userInfo.gender === 'male' ? '男性' : 
+                              userInfo.gender === 'female' ? '女性' : '用户';
+            
+            const ageNum = parseInt(userInfo.age);
+            let ageGroup = '';
+            if (ageNum < 25) ageGroup = '年轻';
+            else if (ageNum < 35) ageGroup = '青年';
+            else if (ageNum < 45) ageGroup = '中年';
+            else ageGroup = '成熟';
+
+            // 生成结果HTML
+            resultContent.innerHTML = `
+                <div class="index-display">
+                    <div class="index-title">您的年上倾向指数</div>
+                    <div class="index-value">${olderTendency}%</div>
+                    <div class="index-bar">
+                        <div class="index-fill" style="width: ${olderTendency}%; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);"></div>
+                    </div>
+                    <div class="index-labels">
+                        <span>0%</span>
+                        <span>极度年下倾向</span>
+                        <span>50%</span>
+                        <span>平衡倾向</span>
+                        <span>100%</span>
+                        <span>极度年上倾向</span>
+                    </div>
+                </div>
+                
+                <div class="result-description">
+                    <p>作为${ageGroup}${genderText}，您的年上倾向指数为 <strong>${olderTendency}%</strong>，年下倾向指数为 <strong>${youngerTendency}%</strong>。</p>
+                    <p>${getTendencyDescription(olderTendency)}</p>
+                </div>
+                
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <div class="chart-title">年上/年下倾向对比</div>
+                        <div class="chart-container">
+                            <canvas id="tendencyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-box">
+                        <div class="chart-title">倾向维度分析</div>
+                        <div class="chart-container">
+                            <canvas id="dimensionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="suggestions">
+                    <h3><i class="fas fa-lightbulb"></i> 个性化建议</h3>
+                    <ul>
+                        ${getPersonalizedSuggestions(olderTendency, ageNum, genderText)}
+                    </ul>
+                </div>
+            `;
+            
+            // 绘制倾向对比图表
+            const tendencyCtx = document.getElementById('tendencyChart').getContext('2d');
+            new Chart(tendencyCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['年上倾向', '年下倾向'],
+                    datasets: [{
+                        data: [olderTendency, youngerTendency],
+                        backgroundColor: [
+                            'rgba(255, 107, 157, 0.8)',
+                            'rgba(162, 155, 254, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 107, 157, 1)',
+                            'rgba(162, 155, 254, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+            
+            // 绘制维度分析图表
+            const dimensionCtx = document.getElementById('dimensionChart').getContext('2d');
+            new Chart(dimensionCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['照顾需求', '指导倾向', '决策主导', '经验重视', '活力偏好', '稳定需求'],
+                    datasets: [{
+                        label: '您的倾向',
+                        data: [
+                            olderTendency, // 照顾需求
+                            olderTendency, // 指导倾向
+                            youngerTendency, // 决策主导
+                            olderTendency, // 经验重视
+                            youngerTendency, // 活力偏好
+                            olderTendency  // 稳定需求
+                        ],
+                        backgroundColor: 'rgba(255, 107, 157, 0.2)',
+                        borderColor: 'rgba(255, 107, 157, 1)',
+                        pointBackgroundColor: 'rgba(255, 107, 157, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(255, 107, 157, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        // 获取倾向描述
+        function getTendencyDescription(olderTendency) {
+            if (olderTendency >= 80) {
+                return "您有强烈的年上倾向，非常享受被照顾和保护的感觉，成熟的伴侣能给您最大的安全感。";
+            } else if (olderTendency >= 60) {
+                return "您有明显的年上倾向，喜欢有经验的伴侣，但在关系中也能保持一定的独立性。";
+            } else if (olderTendency >= 40) {
+                return "您的倾向相对平衡，既能欣赏成熟伴侣的稳重，也能享受年轻伴侣的活力。";
+            } else if (olderTendency >= 20) {
+                return "您有明显的年下倾向，喜欢年轻有活力的伴侣，享受照顾和引导对方的感觉。";
+            } else {
+                return "您有强烈的年下倾向，非常享受主导关系的感觉，年轻的伴侣能给您带来最大的快乐。";
+            }
+        }
+
+        // 获取个性化建议
+        function getPersonalizedSuggestions(olderTendency, age, gender) {
+            let suggestions = [];
+            
+            if (olderTendency >= 70) {
+                suggestions = [
+                    "适合寻找比您年长5-15岁的伴侣",
+                    "成熟的伴侣能给您提供稳定的情感支持",
+                    "在依赖伴侣的同时，也要保持个人成长",
+                    "年长伴侣的生活经验是宝贵的财富"
+                ];
+            } else if (olderTendency >= 40) {
+                suggestions = [
+                    "年龄相差3-8岁的伴侣都很适合您",
+                    "保持开放心态，不同年龄段的伴侣各有优势",
+                    "在关系中寻找平衡，既给予也接受",
+                    "沟通和理解比年龄差异更重要"
+                ];
+            } else {
+                suggestions = [
+                    "适合寻找比您年轻5-15岁的伴侣",
+                    "年轻伴侣能带给您新鲜感和活力",
+                    "在照顾对方的同时，也要尊重其独立性",
+                    "享受共同成长的过程"
+                ];
+            }
+            
+            // 添加通用建议
+            suggestions.push("真诚和尊重是所有良好关系的基础");
+            suggestions.push("年龄只是数字，心灵的契合才是关键");
+            
+            return suggestions.map(suggestion => `<li>${suggestion}</li>`).join('');
+        }
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingHearts();
+        });
+    </script>
+</body>
+</html>
